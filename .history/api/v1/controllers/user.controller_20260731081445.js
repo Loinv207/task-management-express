@@ -1,0 +1,23 @@
+const Task = require("../models/user.model")
+const md5 = require("md5")
+
+// [POST] /api/v1/users/register
+module.exports.register = async (req, res) => {
+    req.body.password = md5(req.body.password);
+
+    const existEmail = await User.findOne({
+        email: req.body.email,
+        deleted: false
+    })
+
+    if(existEmail) {
+        res.json({
+            code: 400,
+            message: "Lỗi!"
+        })
+    } else {
+        const user 
+    }
+}
+
+
